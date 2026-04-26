@@ -2,6 +2,10 @@
 
 This repository stores the baseline setup steps for preparing Ubuntu Server 26 nodes for a K3S cluster.
 
+## Requirements
+
+- WSL (Windows Subsystem for Linux) is required for this setup workflow.
+
 ## Hardware Profile
 
 - Device: Dell OptiPlex Micro
@@ -89,18 +93,16 @@ Credential handling:
 - Store passwords/passphrases in Bitwarden.
 - Do not store secrets in this repository.
 
-If you do not already have an SSH key on your Windows machine, generate one first:
+If you do not already have an SSH key in WSL, generate one first:
 
-```powershell
+```bash
 ssh-keygen -t ed25519
 ```
 
-Windows does not typically include `ssh-copy-id` with the built-in OpenSSH client, so use the PowerShell command below instead.
+Copy your key to the target node:
 
-Windows PowerShell SSH key copy:
-
-```powershell
-type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh ladmin@192.168.0.201 "mkdir -p ~/.ssh && chmod 700 ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+```bash
+ssh-copy-id ladmin@192.168.0.201
 ```
 
 Use the target node hostname or IP address as needed.
